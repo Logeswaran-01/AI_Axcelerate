@@ -15,12 +15,6 @@ def load():
     except FileNotFoundError:
         pass
     return favourites
-def read_type():
-    while True:
-        value = input("Enter the type: ").strip().upper()
-        if value in Types:
-            return value
-        print("Invalid type! Choose MOVIE, SONG, BOOK or GAME")
 def save_data(favourites):
     with open(DATA_FILE, "w") as file:
         for item in favourites:
@@ -54,7 +48,7 @@ def add_favourites(favourite):
     print("\n--Add Your Favourite")
     for i in range(len(Types)):
         print(i+1,".",Types[i])
-    choice=readint("Choose your type: ",1,4)
+    choice=readint("Choose your type between 1 and 4: ",1,4)
     items_Type=Types[choice-1]
     title=readStr("Enter the title: ")
     if isduplicate(favourite,items_Type,title):
@@ -97,7 +91,7 @@ def search_title(favourites):
 def filter_type(favourites):
     for i in range(len(Types)):
         print(i+1,".",Types[i])
-    choice=readint("Choose type: ",1,4)
+    choice=readint("Choose type between 1 and 4: ",1,4)
     selected_type=Types[choice-1]
     result=[]
     for item in favourites:
@@ -107,7 +101,7 @@ def filter_type(favourites):
 def show_top_five(favourites):
     for i in range(len(Types)):
         print(i+1,".",Types[i])
-    choice=readint("Choose type: ",1,4)
+    choice=readint("Choose type between 1 and 4: ",1,4)
     selected_type=Types[choice-1]
     result=[]
     for item in favourites:
@@ -134,9 +128,8 @@ def show_statistics(favourites):
 def edit_rating(favourites):
     title=readStr("Enter title to edit: ").lower()
     found=False
-    type_=read_type()
     for item in favourites:
-        if item["title"].lower()==title and type_==item["type"].lower():
+        if item["title"].lower()==title:
             print("Current rating:",item["rating"])
             item["rating"]=readint("Enter new rating (1-10): ",1,10)
             save_data(favourites)
@@ -147,9 +140,9 @@ def edit_rating(favourites):
         print("Favourite not found!")
 def delete_favourite(favourites):
     title=readStr("Enter title to delete: ").lower()
-    type_=read_type()
+    # type_=read_type()
     for i in range(len(favourites)):
-        if favourites[i]["title"].lower()==title and type_==favourites[i]["type"].lower():
+        if favourites[i]["title"].lower()==title:
             print("Found:",favourites[i]["title"])
             confirm = input("Confirm deletion (Y/N): ").strip().lower()
             if confirm=="y":
@@ -175,7 +168,7 @@ def main():
         print("7. Edit Rating")
         print("8. Delete Favourite")
         print("9. Exit")
-        choice=readint("Enter Your Choice",1,9)
+        choice=readint("Enter Your Choice between 1 and 9:",1,9)
         if choice==1:
             add_favourites(favourites)
         elif choice==2:

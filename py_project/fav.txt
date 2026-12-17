@@ -1,2 +1,1 @@
-Type|Title|Creator|Year|Rating
 MOVIE|Interstellar|Christopher Nolan|2014|9

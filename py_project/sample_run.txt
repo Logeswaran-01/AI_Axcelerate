@@ -1,0 +1,244 @@
+PS C:\Users\NEXT GEN\Desktop\AI_Axcerelate> cd py_project
+PS C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project> py main.py
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:1
+
+--Add Your Favourite
+1 . MOVIE
+2 . SONG
+3 . BOOK
+4 . GAME
+Choose your type: 2Traceback (most recent call last):
+  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 199, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 180, in main
+    add_favourites(favourites)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 57, in add_favourites
+    choice=readint("Choose your type: ",1,4)
+  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 32, in readint
+    value=int(input(prompt))
+              ~~~~~^^^^^^^^
+KeyboardInterrupt
+PS C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project> py main.py
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:1
+
+--Add Your Favourite
+1 . MOVIE
+2 . SONG
+3 . BOOK
+4 . GAME
+Choose your type between 1 and 4: 2
+Enter the title: Sivantha kangal
+Enter the name of creator: serial killer
+Enter the year: 2022
+Enter your rating (1-10): 9
+Favorite addedd successfully!
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:2
+
+ -------All Favourite--------
+
+Type     Title                     Creator              Year     Rating  
+
+MOVIE    Interstellar              Christopher Nolan    2014     9       
+
+SONG     Sivantha kangal           serial killer        2022     9       
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:3
+Enter the title to search: kangal
+
+Type     Title                     Creator              Year     Rating  
+
+SONG     Sivantha kangal           serial killer        2022     9       
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:4
+1 . MOVIE
+2 . SONG
+3 . BOOK
+4 . GAME
+Choose type: 2
+
+Type     Title                     Creator              Year     Rating  
+
+SONG     Sivantha kangal           serial killer        2022     9       
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:5
+1 . MOVIE
+2 . SONG
+3 . BOOK
+4 . GAME
+Choose type: 2
+
+ -----Top 5 SONG -------
+Rank   Title                     Year     Rating  
+1      Sivantha kangal           2022     9       
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice:6
+
+--- COLLECTION STATISTICS ---
+Type       Items      Average Rating 
+MOVIE      1          9.0            
+SONG       1          9.0            
+BOOK       0          0              
+GAME       0          0   
+PS C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project> py main.py
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice between 1 and 9:7
+Enter title to edit: sivantha kangal
+Current rating: 9
+Enter new rating (1-10): 9.5
+Invalid input! Enter a number
+Enter new rating (1-10): 9
+Rating updated successfully!
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice between 1 and 9:8
+Enter title to delete: sivantha kangal
+Found: Sivantha kangal
+Confirm deletion (Y/N): y
+Favourite deleted successfully!
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice between 1 and 9:2
+
+ -------All Favourite--------
+
+Type     Title                     Creator              Year     Rating  
+
+MOVIE    Interstellar              Christopher Nolan    2014     9       
+
+============================
+   FAVOURITE COLLECTION MANAGER
+============================
+1. Add Favourite
+2. View All Favourites
+3. Search by Title
+4. Filter by Type
+5. Show Top 5 Items
+6. Show Statistics
+7. Edit Rating
+8. Delete Favourite
+9. Exit
+Enter Your Choice between 1 and 9:9
+Thank you for using Favourite list Manager! 
