@@ -20,40 +20,6 @@ Enter Your Choice:1
 2 . SONG
 3 . BOOK
 4 . GAME
-Choose your type: 2Traceback (most recent call last):
-  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 199, in <module>
-    main()
-    ~~~~^^
-  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 180, in main
-    add_favourites(favourites)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 57, in add_favourites
-    choice=readint("Choose your type: ",1,4)
-  File "C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project\main.py", line 32, in readint
-    value=int(input(prompt))
-              ~~~~~^^^^^^^^
-KeyboardInterrupt
-PS C:\Users\NEXT GEN\Desktop\AI_Axcerelate\py_project> py main.py
-
-============================
-   FAVOURITE COLLECTION MANAGER
-============================
-1. Add Favourite
-2. View All Favourites
-3. Search by Title
-4. Filter by Type
-5. Show Top 5 Items
-6. Show Statistics
-7. Edit Rating
-8. Delete Favourite
-9. Exit
-Enter Your Choice:1
-
---Add Your Favourite
-1 . MOVIE
-2 . SONG
-3 . BOOK
-4 . GAME
 Choose your type between 1 and 4: 2
 Enter the title: Sivantha kangal
 Enter the name of creator: serial killer
