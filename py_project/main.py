@@ -1,5 +1,22 @@
 Types=["MOVIE","SONG","BOOK","GAME"]
 DATA_FILE="fav.txt"
+DATA_FILE2="want.txt"
+def watchLoad():
+    watchList=[]
+    try:
+         with open(DATA_FILE2, "r") as file:
+            for lines in file:
+                try:
+                    parts=lines.strip().split("|")
+                    if len(parts) == 2:
+                        items={"type": parts[0],"title": parts[1]}
+                        watchList.append(items)
+                except ValueError:
+                    continue
+    except FileNotFoundError:
+        pass
+    return watchList
+
 def load():
     favourites=[]#it will be array of hash
     try:
@@ -20,6 +37,26 @@ def save_data(favourites):
         for item in favourites:
             line=(item["type"]+"|"+item["title"]+"|"+item["creator"]+"|"+str(item["year"])+"|"+str(item["rating"])+"\n")
             file.write(line)
+def save_data1(want_list):
+    with open(DATA_FILE2, "w") as file:
+        for item in want_list:
+            line=(item["type"]+"|"+item["title"]+"\n")
+            file.write(line)
+
+def add_watch_list(want_list):
+    print("\n--Add Your Favourite")
+    for i in range(len(Types)):
+        print(i+1,".",Types[i])
+    choice=readint("Choose your type between 1 and 4: ",1,4)
+    items_Type=Types[choice-1]
+    title=readStr("Enter the title: ")
+    item={
+        "type":items_Type,
+        "title":title,
+    }
+    want_list.append(item)
+    save_data1(want_list)
+    print("Want list addedd successfully!")
 def readint(prompt,low,high):
     while True:
         try:
@@ -67,6 +104,17 @@ def add_favourites(favourite):
     favourite.append(item)
     save_data(favourite)
     print("Favorite addedd successfully!")
+def display_want(want_list):
+    if len(want_list)==0:
+        print("No watch list found!")
+        return 
+    print("\n{:<8} {:<25}".format(
+        "Type","Title"
+    ))
+    for favourite in want_list:
+        print("\n{:<8} {:<25}".format(
+                favourite["type"],favourite["title"]
+            ))
 def display_items(favourites):
     if len(favourites)==0:
         print("No favourites found!")
@@ -86,6 +134,15 @@ def search_title(favourites):
     result=[]
     for item in favourites:
         if keyword in item["title"].lower():
+            result.append(item)
+    display_items(result)
+def search_type(favourites):
+    keyword=readStr("Enter the type to list: ").upper()
+    if keyword not in Types:
+        print("The entered type is not available!")
+    result=[]
+    for item in favourites:
+        if keyword==item["type"].upper():
             result.append(item)
     display_items(result)
 def filter_type(favourites):
@@ -156,6 +213,7 @@ def delete_favourite(favourites):
 def main():
     while True:
         favourites=load()
+        watchList=watchLoad()
         print("\n============================")
         print("   FAVOURITE COLLECTION MANAGER")
         print("============================")
@@ -167,8 +225,11 @@ def main():
         print("6. Show Statistics")
         print("7. Edit Rating")
         print("8. Delete Favourite")
-        print("9. Exit")
-        choice=readint("Enter Your Choice between 1 and 9:",1,9)
+        print("9. Search by Type")
+        print("10. Add watch list")
+        print("11. Display watch list")
+        print("12. Exit")
+        choice=readint("Enter Your Choice between 1 and 11:",1,11)
         if choice==1:
             add_favourites(favourites)
         elif choice==2:
@@ -186,6 +247,12 @@ def main():
         elif choice==8:
             delete_favourite(favourites)
         elif choice==9:
+            search_type(favourites)
+        elif choice==10:
+            add_watch_list(watchList)
+        elif choice==11:
+            display_want(watchList)
+        elif choice==12:
             print("Thank you for using Favourite list Manager!")
             break
 if __name__=="__main__":
